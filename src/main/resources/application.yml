@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tpsecommerce
+    username: tpsecommerce
+    password: tpsecommerce
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  application:
+    name: "EcommerceApp"
+
+app:
+  discount:
+    window:
+      start: "2025-09-11T00:00:00"
+      end: "2025-09-30T23:59:59"
+    frecuentCustomerMinOrders: 5
+    frecuentCustomerWithinDays: 90
+  security:
+    jwtSecret: "SXrIKU7hBWByNgmwSHtM6Z7h15opnCXIAIAQnU4p14k="
+    jwtExpirationMinutes: 60 # 60 minutos
+
+logging:
+  level:
+    org.hibernate.SQL: warn
+    com.ecommerce: debug
